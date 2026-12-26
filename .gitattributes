@@ -1,0 +1,6 @@
+# Model artefacts are distributed out-of-band (Git LFS or local fetch script).
+# See docs/MODELS.md and scripts/fetch_models.py.
+models/** filter=lfs diff=lfs merge=lfs -text
+*.onnx filter=lfs diff=lfs merge=lfs -text
+*.gguf filter=lfs diff=lfs merge=lfs -text
+android/app/libs/*.aar filter=lfs diff=lfs merge=lfs -text

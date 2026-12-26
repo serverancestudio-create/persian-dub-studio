@@ -1,0 +1,7 @@
+# Persian Dub Studio — Offline Edition. Everything is bundled or local: no API keys,
+# no network calls, no telemetry.
+PySide6>=6.5.0
+numpy>=1.24.0
+ctranslate2>=4.0.0
+sentencepiece>=0.1.99
+sherpa-onnx>=1.10.0

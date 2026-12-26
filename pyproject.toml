@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "persian-dub-studio"
+version = "4.0.0"
+description = "Offline AI Video Dubbing: English → Persian (Farsi) — desktop (Linux/Windows), CLI and Android"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Reza Mahyar" }]
+keywords = [
+    "dubbing", "persian", "farsi", "offline", "nllb", "whisper", "piper",
+    "sherpa-onnx", "ctranslate2", "subtitle", "ffmpeg", "video", "privacy",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "PySide6>=6.5.0",
+    "numpy>=1.24.0",
+    "ctranslate2>=4.0.0",
+    "sentencepiece>=0.1.99",
+    "sherpa-onnx>=1.10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.4"]
+build = ["pyinstaller>=6.5"]
+
+[project.scripts]
+persian-dub-studio = "persian_dub_studio.__main__:main"
+pds = "persian_dub_studio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["persian_dub_studio*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

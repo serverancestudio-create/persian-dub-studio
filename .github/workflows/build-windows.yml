@@ -1,0 +1,27 @@
+name: Build Windows Desktop
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,build]"
+      - name: Build standalone exe
+        run: pyinstaller packaging/persian_dub_studio.spec --noconfirm --distpath release/windows --workpath build/pyinstaller
+      - name: Zip artifact
+        run: Compress-Archive -Path release/windows/* -DestinationPath persian-dub-studio-windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: persian-dub-studio-windows
+          path: persian-dub-studio-windows-x64.zip

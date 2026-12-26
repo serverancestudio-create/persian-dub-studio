@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Persian Dub Studio
+Name[fa]=پرشین داب استودیو
+Comment=Offline English to Persian video dubbing
+Exec=persian-dub-studio
+Icon=video-x-generic
+Categories=AudioVideo;Video;AudioVideoEditing;
+Terminal=false
